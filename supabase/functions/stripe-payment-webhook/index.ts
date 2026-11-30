@@ -1,3 +1,4 @@
+import { reportAffillexSale } from "../_shared/affillex.ts";
 // Stripe webhook for FoundStart.
 // - kind=formation_order: marks orders paid, advances the company, emails customer + team.
 // - otherwise (wallet deposit): marks payment_transactions completed.
@@ -64,6 +65,8 @@ async function handleFormationOrder(session: any) {
   try {
     await api("rpc/aff_record_sale", { method: "POST", body: JSON.stringify({ p_user: order.user_id, p_source_ref: String(session.id), p_payment_ref: session?.payment_intent ?? null, p_amount_cents: Number(session?.amount_total ?? 0), p_currency: session?.currency ?? "usd", p_product: "company formation order" }) });
   } catch (e) { console.error("aff record", e); }
+  // Affillex: report verified sale. Best effort, never blocks.
+  console.log("affillex", await reportAffillexSale({ affiliateId: session?.metadata?.afx_aff, orderId: String(session.id), amountCents: Number(session?.amount_total ?? 0), currency: session?.currency ?? "usd" }));
   if (order.company_id) {
     await api(`companies?id=eq.${order.company_id}`, { method: "PATCH", body: JSON.stringify({ status: "submitted", updated_at: new Date().toISOString() }) });
   }

@@ -1,3 +1,4 @@
+import { getAffillexRef } from '@/lib/affillex';
 import ServicePrice, { ServicePriceText } from '@/components/ServicePrice';
 import FormationScope from '@/components/FormationScope';
 import React, { useState } from 'react';
@@ -127,6 +128,7 @@ const FormationWizard = () => {
             businessDescription: formData.businessDescription,
             owners: formData.owners,
             addons: [],
+            afx: getAffillexRef(),
           }),
         });
         data = await res.json().catch(() => ({}));

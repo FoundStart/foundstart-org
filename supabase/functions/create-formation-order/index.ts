@@ -1,3 +1,4 @@
+import { cleanAffillexRef } from "../_shared/affillex.ts";
 // Create a company-formation order and open Stripe Checkout for it.
 // Prices are server-side constants - the client never sets amounts.
 // Env: STRIPE_SECRET_KEY, SITE_URL (optional), plus SUPABASE_* built-ins.
@@ -151,6 +152,7 @@ Deno.serve(async (req) => {
   form.set("metadata[order_id]", order.id);
   form.set("metadata[company_id]", company.id);
   form.set("metadata[user_id]", user.id);
+  const afxId = cleanAffillexRef((body as any)?.afx); if (afxId) form.set("metadata[afx_aff]", afxId);
   form.set("line_items[0][quantity]", "1");
   form.set("line_items[0][price_data][currency]", "usd");
   form.set("line_items[0][price_data][unit_amount]", String(Math.round(total * 100)));
