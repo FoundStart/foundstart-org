@@ -187,6 +187,21 @@ export const portfolioProjects = [
       "متجرنا للملابس والإكسسوارات بتصميمات أصلية وطباعة حسب الطلب."
     ],
     "image": "/portfolio/clothecart.webp"
+  },
+  {
+    "id": "vessan",
+    "name": "VÉSSAN",
+    "url": "https://vessan.shop/",
+    "category": "stores",
+    "description": [
+      "An Egyptian hoodie brand: melton cotton, brown, white and black, two sizes. A custom-built Arabic and English store with an RTL layout and cash on delivery across Egypt.",
+      "علامة هودي مصرية: قطن ميلتون، بني وأبيض وأسود، ومقاسين. متجر مبني خصيصًا بالعربية والإنجليزية بواجهة من اليمين لليسار، والدفع نقدًا عند الاستلام في مصر."
+    ],
+    "image": "/portfolio/vessan.webp",
+    "imageAlt": [
+      "VÉSSAN logo",
+      "شعار VÉSSAN"
+    ]
   }
 ];
 export const developmentProjects = [
