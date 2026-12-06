@@ -58,7 +58,7 @@ const Blog = () => {
                 <div className="grid md:grid-cols-2 gap-6">
                   {post.image ? (
                     <Link to={`/blog/${post.slug}`} className="block min-h-[220px]">
-                      <img src={post.image} alt={post.title} className="w-full h-full object-cover" loading="lazy" />
+                      <img src={post.image} alt={post.title} className="w-full h-full object-contain bg-[#0d1428]" loading="lazy" />
                     </Link>
                   ) : (
                   <div className="bg-gradient-to-br from-primary/10 to-purple-600/10 p-6 md:p-8 flex items-center justify-center">
@@ -101,7 +101,7 @@ const Blog = () => {
                   <Card className="group hover:shadow-lg transition-all duration-300 overflow-hidden">
                     {post.image && (
                       <Link to={`/blog/${post.slug}`}>
-                        <img src={post.image} alt={post.title} className="w-full h-40 object-cover" loading="lazy" />
+                        <img src={post.image} alt={post.title} className="w-full h-auto object-cover" style={{ aspectRatio: '900 / 586' }} loading="lazy" />
                       </Link>
                     )}
                     <CardHeader>
