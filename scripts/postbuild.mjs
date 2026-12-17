@@ -57,6 +57,10 @@ for (const [slug, a] of Object.entries(ARTICLES)) {
   const r = "/blog/" + slug;
   if (!manifest[r] && a && a.title) manifest[r] = { title: `${a.title} | FoundStart Blog`, desc: a.description || "", ogt: a.title, ogd: a.description || "", h1: a.title, text: a.description || "" };
 }
+// LaunchBuff verification badge: kept in the static prerender so badge checkers that
+// fetch the served HTML can find it. Official embed code from the LaunchBuff dashboard
+// (Embeds / "Activate for free: install the badge").
+const LAUNCH_BADGE = '<div style="margin-top:28px"><a href="https://launchbuff.com/products/foundstart-1mmzs2" target="_blank" rel="noopener noreferrer" title="Featured on LaunchBuff"><img src="https://launchbuff.com/badge-featured-dark.svg" alt="Featured on LaunchBuff" width="256" height="80" style="max-width:100%;height:auto" /></a></div>';
 function setTag(html, re, tag) { return re.test(html) ? html.replace(re, tag) : html.replace("</head>", `  ${tag}\n  </head>`); }
 function page(route, m, extra = {}) {
   let h = shell; const url = cfg.site + (route === "/" ? "" : route);
@@ -90,7 +94,8 @@ function page(route, m, extra = {}) {
     h = h.replace(/<(meta|link)\b(?![^>]*data-rh)([^>]*name="description"[^>]*)>/gi, '<$1 data-rh="true"$2>');
     if (route !== '/services') h = h.replace(/<link\b(?![^>]*data-rh)([^>]*rel="canonical"[^>]*)>/gi, '<link data-rh="true"$1>');
   }
-  return h.replace(/<div id="root">/, "<div id=\"root\">" + preInner + homeLocale + portfolioLocale);
+  const preWithBadge = preInner.replace(/<\/main>\s*$/, LAUNCH_BADGE + "</main>");
+  return h.replace(/<div id="root">/, "<div id=\"root\">" + preWithBadge + homeLocale + portfolioLocale);
 }
 let n = 0;
 for (const [route, m] of Object.entries(manifest)) {
@@ -107,3 +112,4 @@ const urls = Object.keys(manifest).filter((r) => manifest[r] && manifest[r].titl
 fs.writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((r) => `  <url><loc>${cfg.site}${r === "/" ? "/" : r}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 if (fs.existsSync(path.join(dist, "sitemap.txt"))) fs.writeFileSync(path.join(dist, "sitemap.txt"), urls.map((r) => cfg.site + (r === "/" ? "/" : r)).join("\n") + "\n");
 console.log(`postbuild: ${n} pages, ${urls.length} in sitemap`);
+
